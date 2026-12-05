@@ -67,7 +67,7 @@ int main() {
 		}
 	});
 	const double demote = measure([](asio::io_context&, long& sum) -> task::task<void> {
-		task::budget b(std::chrono::nanoseconds(1));
+		task::budget b(std::chrono::nanoseconds(0));
 		for (long i = 0; i < n; ++i) {
 			co_await b.checkpoint();
 			++sum;

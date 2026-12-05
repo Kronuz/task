@@ -127,7 +127,7 @@ void test_teardown() {
 		};
 		auto demoter = [](std::atomic<int>* d) -> task::task<void> {
 			destroy_mark mk{d};
-			task::budget b(1ns);
+			task::budget b(0ns);
 			for (;;) { co_await b.checkpoint(); }
 		};
 		auto joiner = [](task::event& ev, std::atomic<int>* d) -> task::task<void> {

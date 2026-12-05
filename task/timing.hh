@@ -228,7 +228,8 @@ inline constexpr std::uint64_t never = wheel::timer_wheel::never;
 // requeues the coroutine as demoted. Both throw cancelled when the token is set.
 // On a scheduler the slice is the current resume: time spent suspended does not count,
 // and a task resumed after an event, a lock or a completion starts a fresh slice. Off a
-// scheduler it runs from construction, or from the last demotion.
+// scheduler it runs from construction, or from the last demotion. A zero slice is spent at every
+// checkpoint; a longer one lasts at least one step of the cycle counter (about 42 ns on Apple M4).
 //
 // With light_slices N > 0 the budget classes its scope by the slices it spent (docs/lanes.md):
 // it runs N slices light, each spent one requeued at the tail of the ordinary posts; the N-th

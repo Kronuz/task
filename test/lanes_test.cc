@@ -55,7 +55,7 @@ static int failures = 0;
 
 namespace {
 
-constexpr std::chrono::nanoseconds spent_slice{1};  // every checkpoint finds it spent
+constexpr std::chrono::nanoseconds spent_slice{0};  // every checkpoint finds it spent, whatever the counter's step
 
 // A completion another thread (or a later turn) delivers through the reference captured at
 // suspension, as a chore, an event or a body read does.

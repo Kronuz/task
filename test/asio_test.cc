@@ -15,7 +15,7 @@ void operator delete(void* p, std::size_t) noexcept { std::free(p); }
 int failures = 0;
 
 task::task<int> work(int n, std::thread::id* where) {
-	task::budget b(std::chrono::nanoseconds(1));  // every checkpoint demotes
+	task::budget b(std::chrono::nanoseconds(0));  // every checkpoint demotes
 	int sum = 0;
 	for (int i = 0; i < n; ++i) {
 		co_await task::yield();
@@ -28,7 +28,7 @@ task::task<int> work(int n, std::thread::id* where) {
 
 task::task<std::thread::id> on_io(task::asio_scheduler& s) {
 	co_await task::schedule_on{task::scheduler_ref::of(s)};
-	task::budget b(std::chrono::nanoseconds(1));
+	task::budget b(std::chrono::nanoseconds(0));
 	for (int i = 0; i < 10; ++i) {
 		co_await task::yield();
 		co_await b.checkpoint();
@@ -47,7 +47,7 @@ task::task<void> explode_on(task::asio_scheduler& s) {
 }
 
 task::task<void> demote_once() {
-	task::budget b(std::chrono::nanoseconds(1));
+	task::budget b(std::chrono::nanoseconds(0));
 	co_await b.checkpoint();
 }
 
